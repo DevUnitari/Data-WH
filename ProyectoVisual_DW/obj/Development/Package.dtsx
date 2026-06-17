@@ -1,0 +1,2289 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/16/2026 6:45:19 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-9IOEAUI"
+  DTS:CreatorName="DESKTOP-9IOEAUI\Hp"
+  DTS:DTSID="{4FC43B16-E718-4F1D-B38B-B81D1A8432E7}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="16394"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{75A0C492-C391-48EC-A691-636868D96F82}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3A6E38FE-9F10-4C28-924F-CE76CD33CC9D}"
+      DTS:ObjectName="DESKTOP-9IOEAUI.BD_GLP_OLTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-9IOEAUI;Initial Catalog=BD_GLP_OLTP;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{3A6E38FE-9F10-4C28-924F-CE76CD33CC9D}DESKTOP-9IOEAUI.BD_GLP_OLTP;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{37033412-3DAE-4E4E-BDB6-C06724AA622C}"
+      DTS:ObjectName="DESKTOP-9IOEAUI.DW_GLP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-9IOEAUI;Initial Catalog=DW_GLP;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{37033412-3DAE-4E4E-BDB6-C06724AA622C}DESKTOP-9IOEAUI.DW_GLP;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DimCamion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{CDEDDCEF-1F59-44D1-89DE-5898543A5C01}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DimCamion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DimCamion\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimCamion]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimCamion\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Placa]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Placa"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Placa]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Placa]" />
+                    <inputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Capacidad]"
+                      cachedDataType="i4"
+                      cachedName="Capacidad"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Capacidad]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Capacidad]" />
+                    <inputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Marca]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Marca"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Marca]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Marca]" />
+                    <inputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Modelo]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Modelo"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Modelo]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Modelo]" />
+                    <inputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Id]"
+                      cachedDataType="guid"
+                      cachedName="Id"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCamion]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CamionKey]"
+                      dataType="i4"
+                      name="CamionKey" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdCamion]"
+                      dataType="guid"
+                      name="IdCamion" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Placa]"
+                      dataType="wstr"
+                      length="20"
+                      name="Placa" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Marca]"
+                      dataType="wstr"
+                      length="50"
+                      name="Marca" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Modelo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Modelo" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Capacidad]"
+                      dataType="i4"
+                      name="Capacidad" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimCamion\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimCamion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimCamion\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DimCamion\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Camiones]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimCamion\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      dataType="guid"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      name="Id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Placa]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Placa]"
+                      length="20"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Placa]"
+                      name="Placa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[ConductorId]"
+                      dataType="guid"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ConductorId]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[ConductorId]"
+                      name="ConductorId"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Capacidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Capacidad]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Capacidad]"
+                      name="Capacidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Activo]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Activo]"
+                      name="Activo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      name="CreadoEn"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Marca]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Marca]"
+                      length="50"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Marca]"
+                      name="Marca"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Modelo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Modelo]"
+                      length="50"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Modelo]"
+                      name="Modelo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Anio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Anio]"
+                      name="Anio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      length="30"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Estado]"
+                      name="Estado"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Lat]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Lat]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Lat]"
+                      name="Lat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Lng]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Lng]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Lng]"
+                      name="Lng"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[UltimaUbicacion]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UltimaUbicacion]"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].Columns[UltimaUbicacion]"
+                      name="UltimaUbicacion"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      dataType="guid"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Placa]"
+                      dataType="wstr"
+                      length="20"
+                      name="Placa" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[ConductorId]"
+                      dataType="guid"
+                      name="ConductorId" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Capacidad]"
+                      dataType="i4"
+                      name="Capacidad" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      dataType="bool"
+                      name="Activo" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      name="CreadoEn" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Marca]"
+                      dataType="wstr"
+                      length="50"
+                      name="Marca" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Modelo]"
+                      dataType="wstr"
+                      length="50"
+                      name="Modelo" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      dataType="i4"
+                      name="Anio" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Estado]"
+                      dataType="wstr"
+                      length="30"
+                      name="Estado" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Lat]"
+                      dataType="r8"
+                      name="Lat" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Lng]"
+                      dataType="r8"
+                      name="Lng" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UltimaUbicacion]"
+                      dataType="dbTimeStamp"
+                      name="UltimaUbicacion" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      dataType="guid"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      name="Id" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Placa]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Placa]"
+                      name="Placa" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ConductorId]"
+                      dataType="guid"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ConductorId]"
+                      name="ConductorId" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Capacidad]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Capacidad]"
+                      name="Capacidad" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      dataType="bool"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      name="Activo" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      name="CreadoEn" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Marca]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Marca]"
+                      name="Marca" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Modelo]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Modelo]"
+                      name="Modelo" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      name="Anio" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Estado]"
+                      name="Estado" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Lat]"
+                      dataType="r8"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Lat]"
+                      name="Lat" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Lng]"
+                      dataType="r8"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Lng]"
+                      name="Lng" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UltimaUbicacion]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UltimaUbicacion]"
+                      name="UltimaUbicacion" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DimCamion.Paths[OLE DB Source Output]"
+              endId="Package\ETL_DimCamion\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\ETL_DimCamion\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DimConductor"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7F05A255-7657-4340-A229-644841FA532C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DimConductor"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DimConductor\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimConductor]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimConductor\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[CI]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="CI"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CI]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[CI]" />
+                    <inputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Id]"
+                      cachedDataType="guid"
+                      cachedName="Id"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdConductor]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ConductorKey]"
+                      dataType="i4"
+                      name="ConductorKey" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdConductor]"
+                      dataType="guid"
+                      name="IdConductor" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[CI]"
+                      dataType="wstr"
+                      length="20"
+                      name="CI" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimConductor\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimConductor\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimConductor\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DimConductor\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Profiles]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimConductor\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      dataType="guid"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      name="Id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="100"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Rol]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Rol]"
+                      length="20"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Rol]"
+                      name="Rol"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      name="CreadoEn"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[PushToken]"
+                      dataType="nText"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PushToken]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[PushToken]"
+                      name="PushToken"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Activo]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[Activo]"
+                      name="Activo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[CI]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CI]"
+                      length="20"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[CI]"
+                      name="CI"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[UltimoAcceso]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UltimoAcceso]"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].Columns[UltimoAcceso]"
+                      name="UltimoAcceso"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      dataType="guid"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Rol]"
+                      dataType="wstr"
+                      length="20"
+                      name="Rol" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      name="CreadoEn" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[PushToken]"
+                      dataType="nText"
+                      name="PushToken" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Activo]"
+                      dataType="bool"
+                      name="Activo" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CI]"
+                      dataType="wstr"
+                      length="20"
+                      name="CI" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UltimoAcceso]"
+                      dataType="dbTimeStamp"
+                      name="UltimoAcceso" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      dataType="guid"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      name="Id" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Rol]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Rol]"
+                      name="Rol" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      name="CreadoEn" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PushToken]"
+                      dataType="nText"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[PushToken]"
+                      name="PushToken" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      dataType="bool"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Activo]"
+                      name="Activo" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CI]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CI]"
+                      name="CI" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UltimoAcceso]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UltimoAcceso]"
+                      name="UltimoAcceso" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DimConductor.Paths[OLE DB Source Output]"
+              endId="Package\ETL_DimConductor\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\ETL_DimConductor\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DimRuta"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{3D48CA6E-BED1-4BB9-A602-C81CF69CA144}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DimRuta"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DimRuta\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimRuta]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimRuta\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Id]"
+                      cachedDataType="guid"
+                      cachedName="Id"
+                      externalMetadataColumnId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdRuta]"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[RutaKey]"
+                      dataType="i4"
+                      name="RutaKey" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdRuta]"
+                      dataType="guid"
+                      name="IdRuta" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimRuta\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimRuta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimRuta\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DimRuta\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Rutas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimRuta\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      dataType="guid"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      name="Id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="100"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Descripcion]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Descripcion]"
+                      length="300"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[Descripcion]"
+                      name="Descripcion"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      name="CreadoEn"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      dataType="guid"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Descripcion]"
+                      dataType="wstr"
+                      length="300"
+                      name="Descripcion" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      name="CreadoEn" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      dataType="guid"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      name="Id" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Descripcion]"
+                      dataType="wstr"
+                      length="300"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Descripcion]"
+                      name="Descripcion" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      name="CreadoEn" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DimRuta.Paths[OLE DB Source Output]"
+              endId="Package\ETL_DimRuta\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\ETL_DimRuta\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DimTiempo"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{418541CE-510A-4E9B-A446-CF024EF67CB6}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DimTiempo"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_DimZona"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{08DBD2D4-EACF-41D9-AF23-5C3E3F631627}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_DimZona"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_DimZona\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimZona]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimZona\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]" />
+                    <inputColumn
+                      refId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Id]"
+                      cachedDataType="guid"
+                      cachedName="Id"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdZona]"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ZonaKey]"
+                      dataType="i4"
+                      name="ZonaKey" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[IdZona]"
+                      dataType="guid"
+                      name="IdZona" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimZona\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimZona\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimZona\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\ETL_DimZona\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Zonas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_DimZona\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.BD_GLP_OLTP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      dataType="guid"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[Id]"
+                      name="Id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      length="100"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[CentroLat]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CentroLat]"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[CentroLat]"
+                      name="CentroLat"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[CentroLng]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CentroLng]"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[CentroLng]"
+                      name="CentroLng"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[RadioMetros]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RadioMetros]"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[RadioMetros]"
+                      name="RadioMetros"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].Columns[CreadoEn]"
+                      name="CreadoEn"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Id]"
+                      dataType="guid"
+                      name="Id" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CentroLat]"
+                      dataType="r8"
+                      name="CentroLat" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CentroLng]"
+                      dataType="r8"
+                      name="CentroLng" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[RadioMetros]"
+                      dataType="i4"
+                      name="RadioMetros" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      name="CreadoEn" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      dataType="guid"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Id]"
+                      name="Id" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CentroLat]"
+                      dataType="r8"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CentroLat]"
+                      name="CentroLat" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CentroLng]"
+                      dataType="r8"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CentroLng]"
+                      name="CentroLng" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RadioMetros]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[RadioMetros]"
+                      name="RadioMetros" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[CreadoEn]"
+                      name="CreadoEn" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\ETL_DimZona.Paths[OLE DB Source Output]"
+              endId="Package\ETL_DimZona\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\ETL_DimZona\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\ETL_FactDistribucion"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{F6676E7A-5E30-46AB-B1E9-30B6B388763A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="ETL_FactDistribucion"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\ETL_FactDistribucion\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimTiempo]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\ETL_FactDistribucion\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-9IOEAUI.DW_GLP]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[TiempoKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TiempoKey]"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[TiempoKey]"
+                      name="TiempoKey"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Fecha]"
+                      name="Fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dia]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Dia]"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Dia]"
+                      name="Dia"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mes]"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Mes]"
+                      name="Mes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreMes]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombreMes]"
+                      length="20"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[NombreMes]"
+                      name="NombreMes"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trimestre]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Trimestre]"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Trimestre]"
+                      name="Trimestre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Anio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[Anio]"
+                      name="Anio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiaSemana]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiaSemana]"
+                      length="20"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].Columns[DiaSemana]"
+                      name="DiaSemana"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[TiempoKey]"
+                      dataType="i4"
+                      name="TiempoKey" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Fecha]"
+                      dataType="dbDate"
+                      name="Fecha" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Dia]"
+                      dataType="i4"
+                      name="Dia" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Mes]"
+                      dataType="i4"
+                      name="Mes" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[NombreMes]"
+                      dataType="wstr"
+                      length="20"
+                      name="NombreMes" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Trimestre]"
+                      dataType="i4"
+                      name="Trimestre" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Anio]"
+                      dataType="i4"
+                      name="Anio" />
+                    <externalMetadataColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[DiaSemana]"
+                      dataType="wstr"
+                      length="20"
+                      name="DiaSemana" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TiempoKey]"
+                      dataType="i4"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[TiempoKey]"
+                      name="TiempoKey" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Fecha]"
+                      name="Fecha" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Dia]"
+                      dataType="i4"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Dia]"
+                      name="Dia" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mes]"
+                      dataType="i4"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Mes]"
+                      name="Mes" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombreMes]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[NombreMes]"
+                      name="NombreMes" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Trimestre]"
+                      dataType="i4"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Trimestre]"
+                      name="Trimestre" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      dataType="i4"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Anio]"
+                      name="Anio" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiaSemana]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[DiaSemana]"
+                      name="DiaSemana" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\ETL_FactDistribucion\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\ETL_DimCamion"
+          TopLeft="7.49999959021804,135.199999059836" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\ETL_DimRuta"
+          TopLeft="184.166656604244,134.333332399196" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\ETL_DimZona"
+          TopLeft="370.833313071894,134.333332399196" />
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\ETL_DimConductor"
+          TopLeft="561.666635978554,136.066665720476" />
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\ETL_DimTiempo"
+          TopLeft="753.333292173017,134.333332399196" />
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\ETL_FactDistribucion"
+          TopLeft="374.999979510904,43.3333330319988" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\ETL_DimCamion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\ETL_DimCamion\OLE DB Source"
+          TopLeft="173.333323862818,85.7999994033575" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\ETL_DimCamion\OLE DB Destination"
+          TopLeft="294.999983881911,215.799998499354" />
+        <EdgeLayout
+          Id="Package\ETL_DimCamion.Paths[OLE DB Source Output]"
+          TopLeft="249.333323862818,127.399999403358">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="131.266660019093,88.3999990959963"
+              Start="0,0"
+              End="131.266660019093,80.8999990959963">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.1999995479981" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,40.1999995479981"
+                    Point2="0,44.1999995479981"
+                    Point3="4,44.1999995479981" />
+                  <mssgle:LineSegment
+                    End="127.266660019093,44.1999995479981" />
+                  <mssgle:CubicBezierSegment
+                    Point1="127.266660019093,44.1999995479981"
+                    Point2="131.266660019093,44.1999995479981"
+                    Point3="131.266660019093,48.1999995479981" />
+                  <mssgle:LineSegment
+                    End="131.266660019093,80.8999990959963" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimCamion\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimCamion\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_DimRuta">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\ETL_DimRuta\OLE DB Source"
+          TopLeft="122.999998167157,63.9999990463257" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\ETL_DimRuta\OLE DB Destination"
+          TopLeft="285.999995738268,184.999997243285" />
+        <EdgeLayout
+          Id="Package\ETL_DimRuta.Paths[OLE DB Source Output]"
+          TopLeft="198.999998167157,105.599999046326">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="172.599997571111,79.3999981969595"
+              Start="0,0"
+              End="172.599997571111,71.8999981969595">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,35.6999990984797" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,35.6999990984797"
+                    Point2="0,39.6999990984797"
+                    Point3="4,39.6999990984797" />
+                  <mssgle:LineSegment
+                    End="168.599997571111,39.6999990984797" />
+                  <mssgle:CubicBezierSegment
+                    Point1="168.599997571111,39.6999990984797"
+                    Point2="172.599997571111,39.6999990984797"
+                    Point3="172.599997571111,43.6999990984797" />
+                  <mssgle:LineSegment
+                    End="172.599997571111,71.8999981969595" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimRuta\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimRuta\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_DimZona">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\ETL_DimZona\OLE DB Source"
+          TopLeft="167.999997496605,65.9999990165234" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\ETL_DimZona\OLE DB Destination"
+          TopLeft="337.999994963408,190.999997153878" />
+        <EdgeLayout
+          Id="Package\ETL_DimZona.Paths[OLE DB Source Output]"
+          TopLeft="243.999997496605,107.599999016523">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="179.599997466803,83.3999981373549"
+              Start="0,0"
+              End="179.599997466803,75.8999981373549">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.6999990686775" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.6999990686775"
+                    Point2="0,41.6999990686775"
+                    Point3="4,41.6999990686775" />
+                  <mssgle:LineSegment
+                    End="175.599997466803,41.6999990686775" />
+                  <mssgle:CubicBezierSegment
+                    Point1="175.599997466803,41.6999990686775"
+                    Point2="179.599997466803,41.6999990686775"
+                    Point3="179.599997466803,45.6999990686775" />
+                  <mssgle:LineSegment
+                    End="179.599997466803,75.8999981373549" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimZona\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimZona\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_DimConductor">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\ETL_DimConductor\OLE DB Source"
+          TopLeft="141.999997884035,80.999998793006" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\ETL_DimConductor\OLE DB Destination"
+          TopLeft="278.999995842576,173.999997407198" />
+        <EdgeLayout
+          Id="Package\ETL_DimConductor.Paths[OLE DB Source Output]"
+          TopLeft="217.999997884035,122.599998793006">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="146.599997958541,51.399998614192"
+              Start="0,0"
+              End="146.599997958541,43.899998614192">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.699999307096" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.699999307096"
+                    Point2="0,25.699999307096"
+                    Point3="4,25.699999307096" />
+                  <mssgle:LineSegment
+                    End="142.599997958541,25.699999307096" />
+                  <mssgle:CubicBezierSegment
+                    Point1="142.599997958541,25.699999307096"
+                    Point2="146.599997958541,25.699999307096"
+                    Point3="146.599997958541,29.699999307096" />
+                  <mssgle:LineSegment
+                    End="146.599997958541,43.899998614192" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimConductor\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_DimConductor\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\ETL_FactDistribucion">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\ETL_FactDistribucion\OLE DB Source"
+          TopLeft="278.999995842576,49.999999254942" />
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\ETL_FactDistribucion\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
